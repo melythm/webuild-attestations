@@ -1,6 +1,6 @@
 # Attestation Rulebook for attestations of type IBAN Ownership Verification
 
-Category: non-qualified EAA or S-EAA
+Category: S-EAA, non-qualified EAA or Q-EAA
 
 * Author(s):
   * [Ricky Lamberty, Robert Bosch GmbH]
@@ -22,8 +22,10 @@ Category: non-qualified EAA or S-EAA
 | Version | Date | Description |
 | --- | --- | --- |
 | 1.1 | 2026-10-02 | Restructured onto the generic WE BUILD attestation rulebook template (11 chapters). No normative content removed. |
-| 1.2 | 2026-11-19 | Consistency fixes: natural persons in terminology (1.4), binding subject and issuance policy (7.1, 7.2) |
-| 1.3 | 2026-11-24 | Extension for S-EAA, schema and samples are synced now|
+| 1.2 | 2026-11-19 | Consistency fixes: natural persons in terminology (1.4), binding subject and issuance policy (7.1, 7.2). |
+| 1.3 | 2026-11-24 | Extension for S-EAA, schema and samples are synced. |
+| 1.4 | 2026-12-10 | Extension for Q-EAA, schema and samples are synced. |
+
 
 **Written against:** ARF version 3.0.0, WE BUILD template version 1.0 (generic)
 
@@ -82,7 +84,7 @@ The IBAN Ownership Verification (IBAN-OV) Attestation provides trusted assurance
 
 The IBAN-OV attestation provides trusted assurance to third parties that a specific IBAN is legally owned by a designated legal entity or natural person. This verified proof of ownership can be used across various business processes (e.g. onboarding process, supporting payment-related triggers) to reduce errors and mitigate fraud risks. This attestation will not be used to initiate or execute any kind of payment.
 
-The IBAN-OV attestation will be provided within the RP registration process (e.g. bank account opening) or upon request from the legal entity or natural person owning the IBAN account. Its purpose is to ensure that, at a later stage, payments for delivered services or sold products can be properly attributed to the verified legal entity or natural person.
+The IBAN-OV attestation will be provided within the RP registration process (e.g. bank account opening) or upon request from the legal entity or natural person owning the IBAN account. Its purpose is to ensure that, at a later stage, payments for delivered services or sold products can be properly attributed to the verified legal entity or natural person. The IBAN-OV attestation might be issued as S-EAA from the company owning the IBAN account itself, as EAA from the bank providing the IBAN account, or as Q-EAA through a QTSP acting as intermediary between the bank and the account holder. 
 
 Once issued and securely stored in the EBW wallet, the IBAN-OV attestation can be reused for multiple transactions as long as it will not be revoked. This increases operational efficiency while ensuring continued compliance with banking regulations and applicable legal standards.
 
@@ -132,6 +134,7 @@ capability. Other words such as 'will', 'is' and 'are' are statements of fact.
 | Natural Person | An individual human being. For IBAN-OV purposes, the account owner in the `person` case, including a natural person acting as a sole trader |
 | Sole Trader | A natural person operating a business who is registered in a national register. A sole trader is an example of the `person` case |
 | Owner Type | A discriminator attribute within *Account_Ownership* that explicitly identifies whether the account owner is a legal entity or a natural person. |
+| QTSP | A Qualified Trust Service Provider (QTSP) that may issue IBAN attestations upon explicit customer request. |
 | ISO 4217:2015 | International standard defining currency codes (e.g., EUR, USD, GBP) |
 | ISO 13616-1:2020 | International standard defining the IBAN format and validation rules |
 | ISO 9362:2022 | International standard defining the BIC/SWIFT code format |
@@ -308,7 +311,7 @@ Metadata describes the attestation rather than its subject.
 | iat | The date and time when the verifiable credential was issued (ISO 8601) | DateTime |
 | exp | The date and time when the attestation expires (ISO 8601) | DateTime |
 | iss | The identifier of the issuing financial institution (ASPSP) that issued the attestation | String |
-| attestation_legal_category | Indicates the legal category of this attestation ("EAA" or "S-EAA") | String |
+| attestation_legal_category | Indicates the legal category of this attestation ("S-EAA", "EAA" or "Q-EAA") | String |
 | vct | A unique identifier (URL or URN) for the credential type, indicating which claims must be present and which can be selectively disclosed | String |
 | cnf | Cryptographic key binding element: confirmation claim carrying the public key of the Holder wallet as a JWK (RFC 7800) | Object |
 
@@ -638,6 +641,8 @@ As "EAA"
 - The account owner is the Holder of the attestation and is not its issuer.
 As "S-EAA"
 - S-EAA: The issuer is the company holding the account.
+As "Q-EAA"
+- Q-EAA: The issuer is a Qualified Trust Service Provider (QTSP) acting as an intermediary.
 
 - The issuer issues the attestation based on the information and supporting documentation available at the time of issuance.
 - The issuer is responsible for ensuring that the attested information remains accurate and
